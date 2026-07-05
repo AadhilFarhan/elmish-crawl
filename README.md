@@ -25,6 +25,22 @@ type PageState =
 
 A page that is "loaded but has no data" or "failed and fetching at once" is not a bug to hunt — it's a program that does not compile. Combine that with the Elmish (Model-View-Update) architecture, where every fetch completion, mouse click and animation frame is folded into one immutable model by one pure function, and runtime state corruption is off the table by construction: there is no shared mutable state for concurrent fetches to race on.
 
+## What would I use this for?
+
+**As a tool** — quick, visual reconnaissance of any site you have a reason to crawl:
+
+- **Broken-link hunting** — red nodes show every dead link, with status code and the page that linked to it (`discovered via`). A visual `linkchecker`.
+- **Mapping a site's structure** — tightly cross-linked sections cluster together, orphaned corners dangle on threads, hub pages grow physically larger. Invaluable when you inherit a legacy site nobody fully understands, or before a migration/replatform.
+- **SEO sanity checks** — crawl depth ≈ clicks from home; pages stuck at depth 4+ are pages nobody finds. Missing titles and meta descriptions surface in the inspector.
+- **Checking your own dev server** — crawl `localhost` after a big refactor and know in seconds whether routing and internal links survived.
+
+**As a codebase** — a small, complete, visually rewarding example of things that are usually only shown as counters and todo lists:
+
+- MVU managing **real concurrency** (parallel fetches racing into one immutable model), a `task {}` → Promise pipeline, a self-disposing `requestAnimationFrame` subscription, and a DDD domain model — in six readable files.
+- A **fork template**: the crawler is incidental. Swap `Scraper.fs` for another data source and the typed-state-machine + live-graph skeleton transfers to dependency trees, API call graphs, social networks, filesystems.
+
+**What it is not**: a production scraping tool. No robots.txt, no politeness delays, no persistence, a 240-node cap, and the proxy is dev-only. It's an instrument for looking at web structure, not harvesting it.
+
 ## Quick start
 
 Prerequisites: [.NET SDK 8+](https://dotnet.microsoft.com/download) and [Node.js 18+](https://nodejs.org).

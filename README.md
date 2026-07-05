@@ -40,6 +40,8 @@ Open **http://localhost:5173** and hit **“Crawl the demo site”** — a small
 
 To crawl the real web, paste any URL into the sidebar. Requests are relayed through a tiny dev-server proxy (see below).
 
+Step-by-step setup for all platforms, what each command actually does, and a troubleshooting list live in **[docs/RUNNING.md](docs/RUNNING.md)**.
+
 ## What it showcases
 
 **1. Domain-driven design in F#.** `Url` is a private single-case union — the only way to construct one is `Url.tryCreate`, which parses and normalizes through the browser's own URL machinery. Any `Url` in the program is well-formed by construction, so nothing downstream ever re-validates. Errors are domain values (`HttpError of int | NotHtml of string | NetworkError of string`), not exceptions.

@@ -1,0 +1,20 @@
+{
+  "name": "elmish-crawl",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A reactive web crawler & graph visualizer written in F#, compiled to JS with Fable 5, powered by the Elmish (MVU) architecture.",
+  "scripts": {
+    "postinstall": "dotnet tool restore",
+    "start": "dotnet fable watch src/App.fsproj -o build --run vite",
+    "build": "dotnet fable src/App.fsproj -o build --run vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}

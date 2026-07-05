@@ -1,0 +1,20 @@
+# .NET
+bin/
+obj/
+.fable/
+
+# Fable JS output
+build/
+
+# Node
+node_modules/
+
+# Vite
+dist/
+
+# Editors / OS
+.DS_Store
+.vs/
+.vscode/
+.idea/
+*.user

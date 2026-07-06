@@ -46,7 +46,7 @@ A page that is "loaded but has no data" or "failed and fetching at once" is not 
 Prerequisites: [.NET SDK 8+](https://dotnet.microsoft.com/download) and [Node.js 18+](https://nodejs.org).
 
 ```bash
-git clone https://github.com/<you>/elmish-crawl
+git clone https://github.com/AadhilFarhan/elmish-crawl
 cd elmish-crawl
 npm install          # also restores the Fable compiler (dotnet tool restore)
 npm start            # Fable watch + Vite dev server

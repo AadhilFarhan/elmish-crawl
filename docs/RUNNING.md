@@ -30,7 +30,7 @@ sudo apt-get install -y dotnet-sdk-8.0 nodejs npm
 ## 2. Clone and install
 
 ```bash
-git clone https://github.com/<you>/elmish-crawl
+git clone https://github.com/AadhilFarhan/elmish-crawl
 cd elmish-crawl
 npm install
 ```
